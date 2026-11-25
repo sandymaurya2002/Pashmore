@@ -28,7 +28,7 @@ import { siteKeywords } from '@/lib/keywords'
 import type { Product } from '@/types'
 
 const BASE_METADATA: Metadata = buildMetadata({
-  title: 'Pashmore | Luxury Pashmina, Shawls & Indian Craftsmanship',
+  title: 'Pashmina Shawls Online | Kashmiri Shawls | Pashmore',
   description: site.description,
   path: '/',
   keywords: siteKeywords,
@@ -187,7 +187,7 @@ export default async function HomePage() {
         data={graph([
           webPageSchema({
             path: '/',
-            name: 'Pashmore | Luxury Pashmina, Shawls & Indian Craftsmanship',
+            name: 'Pashmina Shawls Online | Kashmiri Shawls | Pashmore',
             description: site.description,
           }),
         ])}

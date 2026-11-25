@@ -1,4 +1,6 @@
 import { BANNER_PLACEHOLDER, placeholderImage, resolveMediaUrl } from '@/lib/media'
+import { descriptiveProductAlt, isWeakAlt } from '@/lib/product-seo'
+import { brandText } from '@/lib/seo'
 import { DEFAULT_CURRENCY, isCurrency } from '@/lib/region'
 import {
   asArray,
@@ -43,7 +45,7 @@ export function normalizeImage(
   if (!url) return null
   return {
     url,
-    alt: asOptionalString(record.alt) ?? fallbackAlt,
+    alt: brandText(asOptionalString(record.alt) ?? fallbackAlt),
     width: asOptionalNumber(record.width) || fallbackSize.width,
     height: asOptionalNumber(record.height) || fallbackSize.height,
     ...(asBoolean(record.isPrimary) ? { isPrimary: true } : {}),
@@ -152,7 +154,7 @@ export function normalizeProduct(input: unknown): Product | null {
   const ratingAverage = asNumber(rating.average)
   const faqs = normalizeFaqs(raw.faqs)
 
-  return {
+  return withDescriptiveAlts({
     id: asString(raw.id, slug),
     slug,
     name,
@@ -189,6 +191,24 @@ export function normalizeProduct(input: unknown): Product | null {
       ? { rating: { average: ratingAverage, count: ratingCount } }
       : {}),
     relatedSlugs: asStringArray(raw.relatedSlugs),
+  })
+}
+
+function withDescriptiveAlts(product: Product): Product {
+  const name = brandText(product.name)
+  const branded: Product = {
+    ...product,
+    name,
+    tagline: brandText(product.tagline),
+    description: brandText(product.description),
+    story: product.story.map(brandText),
+  }
+  return {
+    ...branded,
+    images: product.images.map((image, index) => ({
+      ...image,
+      alt: isWeakAlt(image.alt, name) ? descriptiveProductAlt(branded, index) : brandText(image.alt),
+    })),
   }
 }
 
@@ -208,20 +228,24 @@ export function normalizeCollection(input: unknown): Collection | null {
   const bannerRaw = isRecord(raw.bannerImage)
     ? raw.bannerImage
     : { url: raw.bannerUrl, alt: raw.bannerAlt }
-  const bannerAlt = `${name} collection — handcrafted Indian textiles`
+  const bannerAlt = `${name} collection`
   const banner = normalizeImage(bannerRaw, bannerAlt, { width: 1800, height: 620 }) ?? {
     ...BANNER_PLACEHOLDER,
     alt: bannerAlt,
   }
-  const faqs = normalizeFaqs(raw.faqs)
-  const seoContent = asStringArray(raw.seoContent, /\n{2,}/)
+  const faqs = normalizeFaqs(raw.faqs).map((faq) => ({
+    question: brandText(faq.question),
+    answer: brandText(faq.answer),
+  }))
+  const seoContent = asStringArray(raw.seoContent, /\n{2,}/).map(brandText)
   const productCount = asOptionalNumber(raw.productCount)
+  const heading = asOptionalString(raw.heading)
 
   return {
     slug,
-    name,
-    heading: asOptionalString(raw.heading),
-    description: asString(raw.description),
+    name: brandText(name),
+    heading: heading ? brandText(heading) : undefined,
+    description: brandText(asString(raw.description)),
     ...(seoContent.length ? { seoContent } : {}),
     group: GROUPS.includes(group) ? group : 'collections',
     bannerImage: banner,

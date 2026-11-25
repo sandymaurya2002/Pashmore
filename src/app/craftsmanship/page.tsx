@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/accordion'
 
 import { queryProducts } from '@/services/catalog'
+import { getCraftsmanship } from '@/server/editorial'
 import { failSoft } from '@/server/fail-soft'
 import { buildMetadata, pageTitle } from '@/lib/seo'
 import { breadcrumbSchema, faqSchema, graph, webPageSchema } from '@/lib/jsonld'
@@ -115,6 +116,26 @@ const FAQS: ProductFaq[] = [
 export const dynamic = 'force-dynamic'
 
 export default async function CraftsmanshipPage() {
+  const cms = await getCraftsmanship()
+  const stages = (cms?.stages.length ? cms.stages : STAGES).flatMap((stage, index) => {
+    const fallback = STAGES[index]
+    const imageUrl = 'imageUrl' in stage ? stage.imageUrl : stage.image.url
+    const imageAlt = 'imageAlt' in stage ? stage.imageAlt : stage.image.alt
+    const url = imageUrl || fallback?.image.url
+    const heading = stage.heading || fallback?.heading
+    if (!url || !heading) return []
+    return [
+      {
+        step: stage.step || fallback?.step || String(index + 1).padStart(2, '0'),
+        heading,
+        duration: stage.duration || fallback?.duration || '',
+        body: stage.body || fallback?.body || '',
+        image: { url, alt: imageAlt || fallback?.image.alt || heading },
+      },
+    ]
+  })
+  const shown = stages.length ? stages : STAGES
+
   const products = await failSoft(
     queryProducts({ collectionSlug: 'heritage-collection', limit: 4 }).then(
       (result) => result.products,
@@ -141,20 +162,19 @@ export default async function CraftsmanshipPage() {
       <PageTitleBanner plainClassName="container-luxe pt-10">
         <Breadcrumbs items={crumbs} />
         <header className="max-w-3xl py-14">
-          <p className="eyebrow text-gold">Craftsmanship</p>
+          <p className="eyebrow text-gold">{cms?.eyebrow || 'Craftsmanship'}</p>
           <h1 className="mt-5 font-serif type-section text-charcoal">
-            Four stages, three hundred kilometres, one shawl
+            {cms?.heading || 'Four stages, three hundred kilometres, one shawl'}
           </h1>
           <p className="mt-7 text-[1.0625rem] leading-relaxed text-mocha">
-            Between a Changthangi goat on the Ladakh plateau and a finished shawl in a box lie
-            four distinct crafts, practised by four different sets of hands. None of them can be
-            hurried, and every shortcut shows in the surface of the cloth.
+            {cms?.intro ||
+              'Between a Changthangi goat on the Ladakh plateau and a finished shawl in a box lie four distinct crafts, practised by four different sets of hands. None of them can be hurried, and every shortcut shows in the surface of the cloth.'}
           </p>
         </header>
       </PageTitleBanner>
 
       <div className="flex flex-col gap-20 pb-24 lg:gap-32">
-        {STAGES.map((stage, index) => (
+        {shown.map((stage, index) => (
           <section
             key={stage.step}
             className="container-luxe grid items-center gap-8 lg:grid-cols-2 lg:gap-[clamp(2.5rem,4vw,6rem)]"

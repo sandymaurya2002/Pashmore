@@ -8,7 +8,8 @@ import { Reveal } from '@/components/motion/reveal'
 import { JsonLd } from '@/components/seo/json-ld'
 import { PostCard, PostMeta } from '@/components/blog/post-card'
 
-import { blogCategories, getAllPosts } from '@/data/blog'
+import { blogCategories } from '@/data/blog'
+import { getJournalPosts } from '@/server/editorial'
 import { buildMetadata, pageTitle } from '@/lib/seo'
 import { breadcrumbSchema, graph, webPageSchema } from '@/lib/jsonld'
 import type { Breadcrumb } from '@/types'
@@ -27,20 +28,16 @@ export function generateMetadata(): Promise<Metadata> {
   return withSeoOverride('/blog', BASE_METADATA)
 }
 
-/**
- * Journal content is local static data. Time-based ISR previously triggered
- * OpenNext's Dummy queue (`Failed to revalidate stale page`) once the entry
- * expired. Rebuild / on-demand revalidation is enough here.
- */
-export const dynamic = 'force-static'
+/** Admin articles are read per request; the content cache is purged on publish. */
+export const dynamic = 'force-dynamic'
 
 const crumbs: Breadcrumb[] = [
   { name: 'Home', href: '/' },
   { name: 'Journal', href: '/blog' },
 ]
 
-export default function BlogIndexPage() {
-  const posts = getAllPosts()
+export default async function BlogIndexPage() {
+  const posts = await getJournalPosts()
   const [lead, ...rest] = posts
 
   return (

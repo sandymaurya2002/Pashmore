@@ -35,6 +35,7 @@ export default function NotFound() {
         <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3">
           {[
             ['Pure Pashmina', '/collections/pure-pashmina'],
+            ['Semi Pashmina', '/semi-pashmina-shawls'],
             ['Women’s Shawls', '/collections/womens-shawls'],
             ['Men’s Shawls', '/collections/mens-shawls'],
             ['Gifting', '/collections/gifting'],

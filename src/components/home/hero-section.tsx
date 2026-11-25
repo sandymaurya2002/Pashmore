@@ -5,6 +5,7 @@ import Link from 'next/link'
 
 import { Button } from '@/components/ui/button'
 import { text } from '@/lib/home-copy'
+import { homepageSeo } from '@/lib/page-seo'
 import type { HomeSection } from '@/server/content'
 
 /**
@@ -40,7 +41,7 @@ export function HeroSection({ section }: { section?: HomeSection }) {
 
       <div className="container-luxe relative flex flex-col items-center py-8 text-center md:absolute md:inset-x-0 md:bottom-0 md:py-12 lg:py-14">
         <h1 id="hero-heading" className="sr-only">
-          {text(section?.heading, 'Pashmore — The Art of Kashmiri Shawls')}
+          {text(section?.heading, homepageSeo.h1)}
         </h1>
 
         {/* Pure CSS entrance: runs before hydration and ships no JS. */}

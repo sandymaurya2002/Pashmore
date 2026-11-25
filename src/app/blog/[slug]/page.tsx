@@ -17,7 +17,8 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion'
 
-import { blogCategoryBySlug, getPostBySlug, getRelatedPosts } from '@/data/blog'
+import { blogCategoryBySlug } from '@/data/blog'
+import { getJournalPost, getRelatedJournalPosts } from '@/server/editorial'
 import { getAllCollections, getProductsBySlugs } from '@/services/catalog'
 import { failSoft } from '@/server/fail-soft'
 import { buildMetadata, metaDescription, pageTitle } from '@/lib/seo'
@@ -37,7 +38,7 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const post = getPostBySlug(slug)
+  const post = await getJournalPost(slug)
   if (!post) return {}
 
   return withSeoOverride(
@@ -58,17 +59,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
-  const post = getPostBySlug(slug)
+  const post = await getJournalPost(slug)
   if (!post) notFound()
 
   const category = blogCategoryBySlug.get(post.category)
-  const related = getRelatedPosts(post, 3)
+  const related = await getRelatedJournalPosts(post, 3)
   const [products, allCollections] = await Promise.all([
     failSoft(getProductsBySlugs(post.relatedProductSlugs ?? []), [], 'blog:products'),
     post.relatedCollectionSlugs?.length
       ? failSoft(getAllCollections(), [], 'blog:collections')
       : Promise.resolve([]),
   ])
+  const extraLinks =
+    post.slug === 'what-is-pashmina'
+      ? [{ label: 'Semi Pashmina shawls', href: '/semi-pashmina-shawls' }]
+      : []
   const collections = (post.relatedCollectionSlugs ?? [])
     .map((entry) => allCollections.find((collection) => collection.slug === entry))
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
@@ -155,7 +160,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </section>
           ) : null}
 
-          {collections.length > 0 && (
+          {(collections.length > 0 || extraLinks.length > 0) && (
             <nav aria-label="Related collections" className="mt-14 border-t border-line pt-8">
               <p className="eyebrow mb-4 text-taupe">Related collections</p>
               <ul className="flex flex-wrap gap-x-6 gap-y-2">
@@ -166,6 +171,16 @@ export default async function BlogPostPage({ params }: PageProps) {
                       className="link-underline text-sm text-charcoal/90 hover:text-charcoal"
                     >
                       {collection.name}
+                    </Link>
+                  </li>
+                ))}
+                {extraLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="link-underline text-sm text-charcoal/90 hover:text-charcoal"
+                    >
+                      {link.label}
                     </Link>
                   </li>
                 ))}

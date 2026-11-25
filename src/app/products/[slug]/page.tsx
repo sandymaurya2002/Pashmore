@@ -21,9 +21,11 @@ import {
 import { getAllCollections, getProductBySlug, getRelatedProducts } from '@/services/catalog'
 import { failSoft } from '@/server/fail-soft'
 import { getSiteContent } from '@/server/content'
-import { buildMetadata, metaDescription, pageTitle } from '@/lib/seo'
+import { buildMetadata } from '@/lib/seo'
 import { formatPrice } from '@/lib/utils'
 import { productKeywords } from '@/lib/keywords'
+import { isPashminaFamily, isPurePashmina } from '@/lib/product-claims'
+import { materialAndCraftCopy, productMetaDescription, productPageTitle } from '@/lib/product-seo'
 import { breadcrumbSchema, faqSchema, graph, productSchema } from '@/lib/jsonld'
 import type { Breadcrumb } from '@/types'
 import { withSeoOverride } from '@/server/seo'
@@ -44,8 +46,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return withSeoOverride(
     `/products/${product.slug}`,
     buildMetadata({
-      title: pageTitle(product.name),
-      description: metaDescription(`${product.tagline} ${product.description}`),
+      title: productPageTitle(product.name),
+      description: productMetaDescription(product),
       path: `/products/${product.slug}`,
       image: product.images[0],
       keywords: productKeywords(product),
@@ -80,6 +82,7 @@ export default async function ProductPage({ params }: PageProps) {
     .map(collectionNamed)
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry) && !entry?.hidden)
     .slice(0, 6)
+  const craftCopy = materialAndCraftCopy(product)
 
   return (
     <>
@@ -167,14 +170,33 @@ export default async function ProductPage({ params }: PageProps) {
             <AccordionItem value="craft">
               <AccordionTrigger>Material & Craft</AccordionTrigger>
               <AccordionContent>
-                <p>
-                  <span className="text-charcoal">{product.material}.</span> {product.craft}.
-                </p>
-                <p className="mt-4">
-                  Handmade in {product.countryOfOrigin}. Because every piece is spun and
-                  woven by hand, slight variations in weave density, dye depth and fringe
-                  length are inherent to the craft rather than faults in it.
-                </p>
+                <p>{craftCopy.lead}</p>
+                <p className="mt-4">{craftCopy.variation}</p>
+                {isPashminaFamily(product) && (
+                  <p className="mt-4">
+                    <Link href="/blog/what-is-pashmina" className="link-underline text-charcoal">
+                      What is pashmina fabric?
+                    </Link>
+                    {isPurePashmina(product) && (
+                      <>
+                        {' '}
+                        ·{' '}
+                        <Link href="/collections/pure-pashmina" className="link-underline text-charcoal">
+                          Pure Pashmina collection
+                        </Link>
+                      </>
+                    )}
+                    {product.materialSlug === 'semi-pashmina' && (
+                      <>
+                        {' '}
+                        ·{' '}
+                        <Link href="/semi-pashmina-shawls" className="link-underline text-charcoal">
+                          Semi Pashmina shawls
+                        </Link>
+                      </>
+                    )}
+                  </p>
+                )}
               </AccordionContent>
             </AccordionItem>
 

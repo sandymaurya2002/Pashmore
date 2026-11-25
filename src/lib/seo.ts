@@ -11,6 +11,8 @@ interface BuildMetadataInput {
   image?: Pick<ProductImage, 'url' | 'alt' | 'width' | 'height'>
   /** Set on cart / account / search style routes. */
   noIndex?: boolean
+  /** Filtered URLs: keep them out of the index, but let crawlers follow product links. */
+  noIndexFollow?: boolean
   type?: 'website' | 'article'
   publishedTime?: string
   modifiedTime?: string
@@ -34,6 +36,7 @@ export function buildMetadata({
   path,
   image,
   noIndex = false,
+  noIndexFollow = false,
   type = 'website',
   publishedTime,
   modifiedTime,
@@ -52,7 +55,9 @@ export function buildMetadata({
     alternates: { canonical: url },
     robots: noIndex
       ? { index: false, follow: false, nocache: true }
-      : {
+      : noIndexFollow
+        ? { index: false, follow: true }
+        : {
           index: true,
           follow: true,
           googleBot: {
@@ -91,6 +96,11 @@ export function buildMetadata({
       site: '@pashmore',
     },
   }
+}
+
+/** Corrects the catalogue misspelling without touching stored product data. */
+export function brandText(value: string): string {
+  return value.replace(/\bPushmina\b/g, 'Pashmore')
 }
 
 /** `Ivory Heritage Pashmina Shawl | Pashmore` */

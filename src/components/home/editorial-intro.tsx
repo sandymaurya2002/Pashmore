@@ -13,6 +13,7 @@ import type { HomeSection } from '@/server/content'
 export function EditorialIntro({ section }: { section?: HomeSection }) {
   const body = paragraphs(section?.body, [
     'Every Pashmore piece begins on the Changthang plateau, where pashm is combed by hand from Changthangi goats each spring, and ends in a Srinagar workshop where a single shawl can occupy one loom for six weeks. Nothing in between is hurried.',
+    'This is where you buy pashmina shawls online: handcrafted Kashmiri shawls, lighter semi pashmina, and luxury shawls dispatched across India.',
   ])
 
   return (
@@ -42,7 +43,7 @@ export function EditorialIntro({ section }: { section?: HomeSection }) {
             id="art-of-indian-craft"
             className="mt-5 font-serif type-section text-charcoal"
           >
-            {text(section?.heading, 'The Art of Indian Craft')}
+            {text(section?.heading, 'Luxury Shawls, Handcrafted in Kashmir')}
           </h2>
           <p className="mt-7 max-w-lg text-[1.0625rem] leading-relaxed text-mocha">
             {text(
@@ -66,6 +67,26 @@ export function EditorialIntro({ section }: { section?: HomeSection }) {
               strokeWidth={1.25}
             />
           </Link>
+          <nav aria-label="Shop Pashmore" className="mt-8">
+            <ul className="flex max-w-lg flex-wrap gap-x-5 gap-y-2">
+              {[
+                ['Pure Pashmina', '/collections/pure-pashmina'],
+                ['Semi Pashmina', '/semi-pashmina-shawls'],
+                ['Women’s Shawls', '/collections/womens-shawls'],
+                ['Men’s Shawls', '/collections/mens-shawls'],
+                ['Scarves', '/collections/scarves'],
+                ['Pashmina Stoles', '/collections/stoles'],
+                ['Shawl Gifts', '/collections/gifting'],
+                ['What is Pashmina?', '/blog/what-is-pashmina'],
+              ].map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href} className="link-underline text-sm text-charcoal hover:text-gold">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </Reveal>
       </div>
     </section>

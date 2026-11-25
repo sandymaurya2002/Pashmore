@@ -1,3 +1,4 @@
+import { craftManner, isPashminaFamily, isPurePashmina } from '@/lib/product-claims'
 import type { BlogCategorySlug, BlogPost, Product } from '@/types'
 
 /**
@@ -69,7 +70,6 @@ export const pashminaKeywords = [
   'buy pashmina online',
   'pashmina shawl online india',
   'pashmina shawl price',
-  'semi pashmina',
 ] as const
 
 export const kashmiriKeywords = [
@@ -112,6 +112,11 @@ export const menKeywords = [
 ] as const
 
 export const giftingKeywords = [
+  'luxury shawl gifts',
+  'pashmina shawl gift',
+  'shawl gift for women',
+  'premium kashmiri shawl gifts',
+  'gift scarves',
   'pashmina gift',
   'luxury gifts india',
   'gift for mother',
@@ -146,26 +151,63 @@ export const luxuryKeywords = [
 
 /** Keyword sets per collection slug. Unlisted slugs fall back to the head terms. */
 const collectionKeywordMap: Record<string, readonly string[]> = {
-  'womens-shawls': womenKeywords,
+  'womens-shawls': [
+    'kashmiri shawls for women',
+    'embroidered shawls for women',
+    "luxury women's shawls",
+    "women's wool shawls",
+    ...womenKeywords,
+  ],
   'womens-pashmina': ['pashmina for women', ...womenKeywords],
   'womens-stoles': ['stoles for women', 'pashmina stole for women', 'ladies stole', 'silk stole'],
   'womens-scarves': ['womens scarves', 'pashmina scarf for women', 'cashmere scarf women'],
   'womens-dupattas': ['pashmina dupatta', 'embroidered dupatta', 'kashmiri dupatta', 'banarasi dupatta'],
   'womens-dresses': ['kashmiri dress', 'ethnic dresses', 'woollen kurti'],
-  'mens-shawls': menKeywords,
+  'mens-shawls': [
+    "men's kashmiri shawls",
+    'wool shawls for men',
+    "men's embroidered shawls",
+    'luxury shawls for men',
+    ...menKeywords,
+  ],
   'mens-stoles': ['mens stole', 'mens pashmina stole', 'pashmina stole for men'],
-  'mens-scarves': ['mens scarf', 'mens muffler', 'cashmere muffler', 'pashmina muffler'],
+  'mens-scarves': [
+    'mens embroidered scarf',
+    'wool scarf for men',
+    'embroidered scarf for men',
+    "men's scarf",
+    'mens muffler',
+  ],
   'mens-accessories': ['mens accessories', 'pocket square', 'pashmina muffler'],
   shawls: ['shawls', 'shawls online', 'cashmere shawl', 'woollen shawl', 'winter shawls', ...kashmiriKeywords.slice(0, 4)],
-  stoles: ['stoles', 'stols', 'pashmina stole', 'stoles online', 'lightweight stole', 'woollen stole'],
-  scarves: ['scarves', 'pashmina scarf', 'cashmere', 'cashmere scarf', 'muffler'],
+  stoles: ['pashmina stoles', 'pashmina stole', 'stoles online', 'lightweight stole', 'woollen stole', 'stols'],
+  scarves: [
+    'kashmiri scarves',
+    'embroidered scarves',
+    'wool scarves online',
+    'luxury scarves india',
+    'pashmina scarf',
+  ],
   accessories: ['luxury accessories', 'pashmina accessories'],
-  'gift-sets': ['gift sets', ...giftingKeywords],
+  'gift-sets': ['gift sets', 'pashmina gift set', 'shawl and stole set'],
   'new-arrivals': ['new arrivals', 'new pashmina shawls', 'latest shawl designs'],
   'best-sellers': ['best selling shawls', 'popular pashmina shawls', 'best pashmina brand'],
   'heritage-collection': ['heritage shawl', 'heirloom shawl', 'antique shawl design', ...kashmiriKeywords.slice(4, 9)],
   'fine-wool': ['cashmere', 'cashmere shawl', 'fine wool shawl', 'merino wool shawl', 'woollen shawl', 'handloom wool shawl'],
-  'pure-pashmina': pashminaKeywords,
+  'pure-pashmina': [
+    'pure pashmina shawl',
+    'authentic kashmiri pashmina',
+    'pure pashmina shawls online',
+    'luxury pashmina shawls',
+    'buy pure pashmina online',
+  ],
+  'semi-pashmina': [
+    'semi pashmina shawl',
+    'semi pashmina shawls online',
+    'buy semi pashmina shawl',
+    'semi pashmina shawls for women',
+    'semi pashmina shawl india',
+  ],
   'kashmiri-collection': kashmiriKeywords,
   'wedding-collection': weddingKeywords,
   'luxury-collection': luxuryKeywords,
@@ -182,17 +224,37 @@ const collectionKeywordMap: Record<string, readonly string[]> = {
 const landingKeywordMap: Record<string, readonly string[]> = {
   'pashmina-shawls': [...pashminaKeywords, ...spellingVariants],
   'kashmiri-shawls': kashmiriKeywords,
-  'pure-pashmina-shawls': ['100% pure pashmina', 'how to identify real pashmina', ...pashminaKeywords],
-  'womens-shawls': womenKeywords,
-  'mens-shawls': menKeywords,
-  'pashmina-stoles': ['pashmina stole', 'stols', 'pashmina stoles online', 'lightweight pashmina stole', 'pashmina scarf'],
+  // Guides stay informational so the collection URLs keep the commercial head terms.
+  'pure-pashmina-shawls': [
+    'how to choose pure pashmina',
+    'what is pure pashmina',
+    'pashmina blend vs pure',
+    'how to identify real pashmina',
+  ],
+  'semi-pashmina-shawls': [
+    'semi pashmina shawl',
+    'semi pashmina shawls online',
+    'buy semi pashmina shawl',
+    'semi pashmina shawls for women',
+    'semi pashmina shawl india',
+  ],
+  'womens-shawls': ['womens shawl buying guide', 'shawl vs stole', 'how to choose a shawl', ...womenKeywords.slice(0, 4)],
+  'mens-shawls': ['mens shawl buying guide', 'mens shawl size', 'how to wear a mens shawl', ...menKeywords.slice(0, 4)],
+  'pashmina-stoles': ['how to choose a pashmina stole', 'stole vs scarf', 'lightweight pashmina stole', 'stols'],
   'luxury-shawls': [...luxuryKeywords, 'kani shawl', 'sozni shawl'],
   'wedding-gifts': collectionKeywordMap['wedding-gifts'],
   'corporate-gifts': collectionKeywordMap['corporate-gifts'],
 }
 
 const blogCategoryKeywordMap: Record<BlogCategorySlug, readonly string[]> = {
-  'pashmina-guide': ['what is pashmina', 'pashmina guide', 'real vs fake pashmina', 'pashmina vs cashmere'],
+  'pashmina-guide': [
+    'what is pashmina',
+    'what is a pashmina',
+    'what is pashmina fabric',
+    'pashmina guide',
+    'real vs fake pashmina',
+    'pashmina vs cashmere',
+  ],
   'kashmiri-craft': ['kashmiri craft', 'kani weave', 'sozni embroidery', 'history of kashmiri shawls'],
   'indian-textiles': ['indian textiles', 'handloom india', 'indian weaves'],
   fashion: ['how to style a shawl', 'shawl fashion', 'pashmina outfit ideas'],
@@ -220,13 +282,13 @@ export function mergeKeywords(...groups: ReadonlyArray<readonly string[] | undef
 }
 
 /** Site-wide default: brand + head terms + spelling variants. */
-export const siteKeywords = mergeKeywords(
-  brandKeywords,
-  pashminaKeywords.slice(0, 10),
-  kashmiriKeywords.slice(0, 5),
-  spellingVariants.slice(0, 4),
-  ['kani shawl', 'semi pashmina', 'stols', 'cashmere', 'cashmere shawl'],
-)
+export const siteKeywords = mergeKeywords(brandKeywords, [
+  'pashmina shawls online',
+  'kashmiri shawls online',
+  'luxury shawls india',
+  'buy pashmina shawl online',
+  'handcrafted kashmiri shawls',
+])
 
 /** Topics the business is an authority on — feeds Organization `knowsAbout`. */
 export const knowsAbout = [
@@ -261,27 +323,37 @@ export function productKeywords(product: Product): string[] {
   const name = product.name.toLowerCase()
   const material = product.material.toLowerCase()
   const pattern = product.pattern.toLowerCase()
-  const isPashmina = product.materialSlug.includes('pashmina')
   const type =
-    ['shawl', 'stole', 'scarf', 'dupatta', 'wrap', 'muffler'].find((word) =>
-      name.includes(word),
-    ) ?? 'shawl'
+    ['shawl', 'stole', 'scarf', 'dupatta', 'wrap', 'muffler'].find((word) => name.includes(word)) ??
+    'shawl'
 
-  const audience =
-    product.gender === 'women'
+  const namedForMen = /\bmen'?s\b|\bfor men\b|\bgents\b/.test(name)
+  const namedForWomen = /\bwomen'?s\b|\bfor women\b|\bladies\b/.test(name)
+  const audience = namedForMen
+    ? [`${type} for men`, `mens ${type}`]
+    : namedForWomen
       ? [`${type} for women`, `ladies ${type}`]
-      : product.gender === 'men'
-        ? [`${type} for men`, `mens ${type}`]
-        : [`unisex ${type}`]
+      : product.gender === 'women'
+        ? [`${type} for women`, `ladies ${type}`]
+        : product.gender === 'men'
+          ? [`${type} for men`, `mens ${type}`]
+          : [`unisex ${type}`]
+
+  const manner = craftManner(product)
+  const color = product.colors[0]?.name.toLowerCase() ?? ''
 
   return mergeKeywords(
-    [name, `${material} ${type}`, `${pattern} ${type}`, `${product.colors[0]?.name ?? ''} ${type}`],
+    [name, `${material} ${type}`, pattern && pattern !== 'solid' ? `${pattern} ${type}` : '', `${color} ${type}`],
     audience,
-    isPashmina ? ['pashmina ' + type, 'pure pashmina', 'kashmiri pashmina', 'pashmeena'] : [],
+    isPashminaFamily(product) ? [`pashmina ${type}`, 'kashmiri pashmina'] : [],
+    isPurePashmina(product) ? ['pure pashmina', `pure pashmina ${type}`] : [],
+    material.includes('semi') ? ['semi pashmina', `semi pashmina ${type}`] : [],
     material.includes('cashmere') ? ['cashmere', `cashmere ${type}`] : [],
     type === 'stole' ? ['stols'] : [],
     pattern.includes('kani') ? ['kani shawl'] : [],
-    pattern === 'solid' ? [] : [`kashmiri ${pattern}`],
-    [`buy ${type} online`, `kashmiri ${type}`, 'handwoven in kashmir', 'pashmore'],
+    pattern && pattern !== 'solid' ? [`kashmiri ${pattern}`] : [],
+    manner === 'handwoven' ? ['handwoven in kashmir'] : [],
+    manner === 'handcrafted' ? ['handcrafted'] : [],
+    [`buy ${type} online`, `kashmiri ${type}`, 'pashmore'],
   )
 }

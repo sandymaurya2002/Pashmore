@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import type { BlogBlock } from '@/types'
@@ -57,6 +58,26 @@ export function BlockRenderer({ blocks }: { blocks: BlogBlock[] }) {
                   </li>
                 ))}
               </ul>
+            )
+
+          case 'image':
+            return (
+              <figure key={key} className="my-10">
+                <div className="relative aspect-3/2 overflow-hidden bg-ivory-deep">
+                  <Image
+                    src={block.url}
+                    alt={block.alt}
+                    fill
+                    sizes="(min-width: 768px) 44rem, 92vw"
+                    className="object-cover"
+                  />
+                </div>
+                {block.caption && (
+                  <figcaption className="mt-3 text-center text-[0.8125rem] leading-relaxed text-taupe">
+                    {block.caption}
+                  </figcaption>
+                )}
+              </figure>
             )
 
           case 'quote':

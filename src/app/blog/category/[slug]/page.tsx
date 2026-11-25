@@ -8,7 +8,8 @@ import { PostCard } from '@/components/blog/post-card'
 import { EmptyState } from '@/components/ui/empty-state'
 import { JsonLd } from '@/components/seo/json-ld'
 
-import { blogCategories, blogCategoryBySlug, getPostsByCategory } from '@/data/blog'
+import { blogCategories, blogCategoryBySlug } from '@/data/blog'
+import { getJournalByCategory } from '@/server/editorial'
 import { buildMetadata, metaDescription, pageTitle } from '@/lib/seo'
 import { blogCategoryKeywords } from '@/lib/keywords'
 import { breadcrumbSchema, graph, webPageSchema } from '@/lib/jsonld'
@@ -18,9 +19,7 @@ interface PageProps {
   params: Promise<{ slug: string }>
 }
 
-export function generateStaticParams() {
-  return blogCategories.map((category) => ({ slug: category.slug }))
-}
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
@@ -40,7 +39,7 @@ export default async function BlogCategoryPage({ params }: PageProps) {
   const category = blogCategoryBySlug.get(slug)
   if (!category) notFound()
 
-  const posts = getPostsByCategory(category.slug)
+  const posts = await getJournalByCategory(category.slug)
 
   const crumbs: Breadcrumb[] = [
     { name: 'Home', href: '/' },

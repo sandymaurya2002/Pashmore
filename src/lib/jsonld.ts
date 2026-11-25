@@ -125,12 +125,14 @@ export function productSchema(product: Product): Json {
     image: product.images.map((image) => absoluteUrl(image.url)),
     brand: { '@type': 'Brand', name: site.name },
     manufacturer: { '@id': organisationId },
-    material: product.material,
-    pattern: product.pattern,
+    ...(product.material ? { material: product.material } : {}),
+    ...(product.pattern ? { pattern: product.pattern } : {}),
     keywords: productKeywords(product).join(', '),
-    countryOfOrigin: product.countryOfOrigin,
-    category: product.categorySlug,
-    color: product.colors.map((color) => color.name).join(', '),
+    ...(product.countryOfOrigin ? { countryOfOrigin: product.countryOfOrigin } : {}),
+    category: product.categoryName || product.categorySlug,
+    ...(product.colors.length
+      ? { color: product.colors.map((color) => color.name).join(', ') }
+      : {}),
     offers: {
       '@type': 'Offer',
       url,
@@ -177,9 +179,11 @@ function priceValidUntil(): string {
 }
 
 export function collectionPageSchema(input: {
-  collection: Collection
+  collection: Pick<Collection, 'heading' | 'name' | 'description'>
   path: string
   products: Product[]
+  /** Catalogue total, not just the products rendered on this page. */
+  total?: number
 }): Json {
   const url = absoluteUrl(input.path)
   return {
@@ -192,7 +196,7 @@ export function collectionPageSchema(input: {
     inLanguage: site.language,
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: input.products.length,
+      numberOfItems: input.total ?? input.products.length,
       itemListElement: input.products.slice(0, 30).map((product, index) => ({
         '@type': 'ListItem',
         position: index + 1,
@@ -201,6 +205,21 @@ export function collectionPageSchema(input: {
       })),
     },
   }
+}
+
+/** Collection-style landing that is not a catalogue collection record. */
+export function listingSchema(input: {
+  path: string
+  name: string
+  description: string
+  products: Product[]
+}): Json {
+  return collectionPageSchema({
+    collection: { name: input.name, description: input.description },
+    path: input.path,
+    products: input.products,
+    total: input.products.length,
+  })
 }
 
 export function blogPostingSchema(post: BlogPost): Json {

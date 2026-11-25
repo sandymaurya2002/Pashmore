@@ -19,8 +19,8 @@ import { queryProducts } from '@/services/catalog'
 import { failSoft } from '@/server/fail-soft'
 import { buildMetadata, metaDescription } from '@/lib/seo'
 import { landingKeywords } from '@/lib/keywords'
-import { breadcrumbSchema, faqSchema, graph, webPageSchema } from '@/lib/jsonld'
-import type { Breadcrumb } from '@/types'
+import { breadcrumbSchema, faqSchema, graph, listingSchema, webPageSchema } from '@/lib/jsonld'
+import type { Breadcrumb, ProductFilters } from '@/types'
 import { withSeoOverride } from '@/server/seo'
 
 interface PageProps {
@@ -61,9 +61,23 @@ export default async function LandingPageRoute({ params }: PageProps) {
   if (!page) notFound()
 
   const products = await failSoft(
-    queryProducts({ collectionSlug: page.collectionSlug, sort: 'featured', limit: 8 }).then(
-      (result) => result.products,
-    ),
+    queryProducts({
+      ...(page.materialSlug
+        ? {
+            filters: {
+              category: [],
+              color: [],
+              material: [page.materialSlug],
+              size: [],
+              pattern: [],
+              collection: [],
+              availability: [],
+            } satisfies ProductFilters,
+          }
+        : { collectionSlug: page.collectionSlug }),
+      sort: 'featured',
+      limit: page.materialSlug ? 24 : 8,
+    }).then((result) => result.products),
     [],
     `landing:${page.slug}`,
   )
@@ -78,11 +92,18 @@ export default async function LandingPageRoute({ params }: PageProps) {
       <JsonLd
         id={`landing-${page.slug}`}
         data={graph([
-          webPageSchema({
-            path: `/${page.slug}`,
-            name: page.h1,
-            description: page.metaDescription,
-          }),
+          page.materialSlug
+            ? listingSchema({
+                path: `/${page.slug}`,
+                name: page.h1,
+                description: page.metaDescription,
+                products,
+              })
+            : webPageSchema({
+                path: `/${page.slug}`,
+                name: page.h1,
+                description: page.metaDescription,
+              }),
           breadcrumbSchema(crumbs),
           faqSchema(page.faqs),
         ])}
@@ -113,7 +134,7 @@ export default async function LandingPageRoute({ params }: PageProps) {
             <SectionHeading
               id="landing-products"
               title={page.productHeading}
-              href={`/collections/${page.collectionSlug}`}
+              href={page.materialSlug ? undefined : `/collections/${page.collectionSlug}`}
               linkLabel="View the full collection"
             />
             <ProductGrid

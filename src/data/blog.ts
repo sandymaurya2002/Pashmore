@@ -60,7 +60,7 @@ const POSTS: BlogPost[] = [
     slug: 'what-is-pashmina',
     title: 'What Is Pashmina?',
     excerpt:
-      'Pashmina is a fibre, not a style of shawl. Here is where it comes from, why it costs what it costs, and what the word has come to mean in shops that should know better.',
+      'What is a pashmina, and what is pashmina fabric? It is the winter underfleece of the Changthangi goat — not a weave, a size, or a style of shawl.',
     category: 'pashmina-guide',
     author: 'Pashmore Editorial',
     publishedAt: '2026-01-14',
@@ -71,6 +71,21 @@ const POSTS: BlogPost[] = [
       {
         type: 'paragraph',
         text: 'Ask ten shops what Pashmina is and you will get ten answers, most of them wrong. It is not a weave, a pattern, a size of shawl or a region of manufacture. Pashmina is a fibre — specifically, the winter underfleece of the Changthangi goat.',
+      },
+      { type: 'heading', text: 'What is a pashmina?' },
+      {
+        type: 'paragraph',
+        text: 'A pashmina, in the sentence people actually use, is the shawl, stole or scarf made from that fibre. The word names the cloth first and the garment second. A wool scarf printed with a paisley is not a pashmina, even when it is the same size and drape. If you are comparing pieces, read the material on the product: pure pashmina and semi pashmina are different cloths, and only the first is unblended pashm.',
+      },
+      { type: 'heading', text: 'What is pashmina fabric?' },
+      {
+        type: 'paragraph',
+        text: 'Pashmina fabric is the woven cloth made from that underfleece. The fibre is combed, dehaired and spun, then woven into a shawl, a stole or a scarf. Fineness is what you feel: genuine pashm sits around 12–15 microns, so the fabric is warm for its weight and soft against the neck. Viscose sold under the same name feels cool and slippery. Semi pashmina fabric is a separate, lighter cloth — shop it as semi pashmina, not as pure.',
+      },
+      {
+        type: 'collectionLink',
+        slug: 'pure-pashmina',
+        label: 'Shop the Pure Pashmina collection',
       },
       { type: 'heading', text: 'Where it comes from' },
       {

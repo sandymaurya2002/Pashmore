@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getAllCollections, getAllProducts } from '@/services/catalog'
-import { getAllPosts, blogCategories } from '@/data/blog'
+import { blogCategories } from '@/data/blog'
+import { getJournalPosts } from '@/server/editorial'
 import { landingPages } from '@/data/landing'
 import { siteUrl } from '@/lib/site'
 
@@ -8,6 +9,10 @@ import { siteUrl } from '@/lib/site'
  * Public pages only. Cart, checkout, account, wishlist, login and internal
  * search are deliberately absent — they are transactional surfaces with nothing
  * to index, and robots.txt disallows them too.
+ *
+ * `hidden` on a collection only removes it from the collections index grid.
+ * The URL stays public (Pure Pashmina is linked in the menu and marked hidden),
+ * so those collections stay in the sitemap.
  *
  * Generated per request from the live catalogue. If the Worker is unreachable
  * this errors (5xx) so crawlers retry, rather than publishing a sitemap with
@@ -17,7 +22,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, collections] = await Promise.all([getAllProducts(), getAllCollections()])
-  const posts = getAllPosts()
+  const posts = await getJournalPosts()
   const now = new Date()
 
   const staticPages: MetadataRoute.Sitemap = (
@@ -45,14 +50,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
-    ...collections
-      .filter((collection) => !collection.hidden)
-      .map((collection) => ({
-        url: `${siteUrl}/collections/${collection.slug}`,
-        lastModified: now,
-        changeFrequency: 'weekly' as const,
-        priority: collection.featured ? 0.9 : 0.7,
-      })),
+    ...collections.map((collection) => ({
+      url: `${siteUrl}/collections/${collection.slug}`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: collection.featured ? 0.9 : 0.7,
+    })),
     ...products.map((product) => ({
       url: `${siteUrl}/products/${product.slug}`,
       lastModified: product.publishedAt ? new Date(product.publishedAt) : now,

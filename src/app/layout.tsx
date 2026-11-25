@@ -37,7 +37,7 @@ const sans = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Pashmore | Luxury Pashmina, Shawls & Indian Craftsmanship',
+    default: 'Pashmina Shawls Online | Kashmiri Shawls | Pashmore',
     template: '%s | Pashmore',
   },
   description: site.description,
@@ -56,7 +56,6 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.legalName,
   category: 'shopping',
-  alternates: { canonical: siteUrl },
   formatDetection: { telephone: false, address: false, email: false },
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }

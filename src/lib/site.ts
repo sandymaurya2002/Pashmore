@@ -1,7 +1,7 @@
 /** Single source of truth for brand + origin constants used across SEO. */
 
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.pashmore.com'
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://pashmore.com'
 ).replace(/\/$/, '')
 
 export const site = {
@@ -9,7 +9,7 @@ export const site = {
   legalName: 'Pashmore Textiles Private Limited',
   tagline: 'Timeless Indian craftsmanship, woven for modern luxury.',
   description:
-    'Discover premium Pashmina shawls, Kashmiri-inspired textiles, stoles and timeless Indian craftsmanship at Pashmore.',
+    'Buy pashmina shawls online from Pashmore — handcrafted Kashmiri shawls and luxury shawls in India, plus stoles, scarves and gifts dispatched from Srinagar.',
   url: siteUrl,
   locale: 'en_IN',
   language: 'en-IN',
@@ -35,7 +35,7 @@ export const site = {
     url: '/images/editorial/og-default.png',
     width: 1200,
     height: 630,
-    alt: 'Pashmore — pure Pashmina shawls and Kashmiri craftsmanship',
+    alt: 'Pashmore — Pashmina and Kashmiri shawls, handcrafted in Srinagar',
   },
 } as const
 

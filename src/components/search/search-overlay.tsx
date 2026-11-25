@@ -157,8 +157,9 @@ export function SearchOverlay() {
                       ['Women’s Shawls', '/collections/womens-shawls'],
                       ['Men’s Shawls', '/collections/mens-shawls'],
                       ['Pure Pashmina', '/collections/pure-pashmina'],
+                      ['Semi Pashmina', '/semi-pashmina-shawls'],
                       ['Stoles', '/collections/stoles'],
-                      ['Dupattas', '/collections/womens-dupattas'],
+                      ['Scarves', '/collections/scarves'],
                       ['Gifting', '/collections/gifting'],
                     ].map(([label, href]) => (
                       <li key={href}>

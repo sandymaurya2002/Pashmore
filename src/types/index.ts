@@ -363,6 +363,7 @@ export type BlogBlock =
   | { type: 'subheading'; text: string }
   | { type: 'list'; items: string[] }
   | { type: 'quote'; text: string; attribution?: string }
+  | { type: 'image'; url: string; alt: string; caption?: string }
   | { type: 'productLink'; slug: string; label: string }
   | { type: 'collectionLink'; slug: string; label: string }
 

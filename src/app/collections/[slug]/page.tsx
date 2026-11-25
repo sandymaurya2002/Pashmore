@@ -25,6 +25,7 @@ import {
 } from '@/lib/query'
 import { buildMetadata, metaDescription, pageTitle } from '@/lib/seo'
 import { collectionKeywords } from '@/lib/keywords'
+import { collectionSeo } from '@/lib/page-seo'
 import { breadcrumbSchema, collectionPageSchema, faqSchema, graph } from '@/lib/jsonld'
 import { pluralise } from '@/lib/utils'
 import type { Breadcrumb } from '@/types'
@@ -37,19 +38,25 @@ interface PageProps {
 
 export const dynamic = 'force-dynamic'
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { slug } = await params
+  const resolvedSearchParams = await searchParams
   const collection = await failSoft(getCollectionBySlug(slug), null, 'collection:metadata')
   if (!collection) return {}
+
+  const seo = collectionSeo(collection.slug)
+  const filtered = countActiveFilters(parseFilters(resolvedSearchParams)) > 0
 
   return withSeoOverride(
     `/collections/${collection.slug}`,
     buildMetadata({
-      title: pageTitle(collection.heading ?? collection.name),
-      description: metaDescription(collection.description),
+      title: seo?.title ?? pageTitle(collection.heading ?? collection.name),
+      description: seo?.description ?? metaDescription(collection.description),
       path: `/collections/${collection.slug}`,
       image: collection.bannerImage,
       keywords: collectionKeywords(collection.slug),
+      // Faceted URLs are near-duplicates. The clean collection URL stays indexable.
+      noIndexFollow: filtered,
     }),
   )
 }
@@ -75,7 +82,14 @@ export default async function CollectionPage({ params, searchParams }: PageProps
 
   const pathname = `/collections/${slug}`
   const activeCount = countActiveFilters(filters)
+  const seo = collectionSeo(collection.slug)
   const heading = collection.heading ?? collection.name
+  const supporting = collection.seoContent?.length ? collection.seoContent : seo?.supporting
+
+  const relatedSlugs = [...collection.relatedSlugs]
+  for (const extra of seo?.relatedSlugs ?? []) {
+    if (!relatedSlugs.includes(extra)) relatedSlugs.push(extra)
+  }
 
   const crumbs: Breadcrumb[] = [
     { name: 'Home', href: '/' },
@@ -83,7 +97,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
     { name: heading, href: pathname },
   ]
 
-  const related = collection.relatedSlugs
+  const related = relatedSlugs
     .map((relatedSlug) => allCollections.find((entry) => entry.slug === relatedSlug))
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
 
@@ -92,7 +106,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
       <JsonLd
         id={`collection-${slug}`}
         data={graph([
-          collectionPageSchema({ collection, path: pathname, products }),
+          collectionPageSchema({ collection, path: pathname, products, total }),
           breadcrumbSchema(crumbs),
           // FAQPage only when the questions are genuinely rendered below.
           ...(collection.faqs?.length ? [faqSchema(collection.faqs)] : []),
@@ -112,6 +126,19 @@ export default async function CollectionPage({ params, searchParams }: PageProps
         <p className="max-w-3xl py-10 text-[0.9375rem] leading-relaxed text-mocha">
           {collection.description}
         </p>
+        {seo?.reading?.length ? (
+          <nav aria-label="Related reading" className="-mt-4 pb-10">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {seo.reading.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="link-underline text-sm text-charcoal hover:text-gold">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
 
         <div className="flex gap-12 pb-24">
           {/* Desktop filter rail */}
@@ -193,13 +220,13 @@ export default async function CollectionPage({ params, searchParams }: PageProps
       </div>
 
       {/* Long-form copy for search intent, below the products where it belongs. */}
-      {collection.seoContent?.length ? (
+      {supporting?.length ? (
         <section className="border-t border-line bg-cream/40 py-20">
           <div className="container-luxe max-w-3xl">
             <h2 className="font-serif type-chapter text-charcoal">
               About {heading}
             </h2>
-            {collection.seoContent.map((paragraph) => (
+            {supporting.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 32)}
                 className="mt-6 text-[0.9375rem] leading-relaxed text-mocha"

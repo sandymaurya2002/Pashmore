@@ -26,6 +26,11 @@ export interface LandingPage {
   intro: string[]
   /** Products shown are drawn from this collection. */
   collectionSlug: string
+  /**
+   * When set, the grid is every live product of this material. Used when the
+   * catalogue has no collection for that fibre (semi pashmina).
+   */
+  materialSlug?: string
   productHeading: string
   sections: LandingSection[]
   faqs: ProductFaq[]
@@ -177,10 +182,10 @@ export const landingPages: LandingPage[] = [
   },
   {
     slug: 'pure-pashmina-shawls',
-    h1: 'Pure Pashmina Shawls',
-    metaTitle: 'Pure Pashmina Shawls | 100% Changthangi Pashm | Pashmore',
+    h1: 'Choosing a Pure Pashmina Shawl',
+    metaTitle: 'How to Choose Pure Pashmina | Buying Guide | Pashmore',
     metaDescription:
-      'Certified pure Pashmina shawls — nothing blended, nothing substituted. Hand-combed Changthangi fibre, charkha-spun and handwoven in Kashmir.',
+      'A guide to pure Pashmina shawls: what “pure” should mean, how blends differ, and what to read on the product before you buy from Pashmore.',
     eyebrow: 'Pure Pashmina',
     intro: [
       '"Pure" is the word that does the work here. Most cloth sold as pashmina is viscose, or wool carrying a token percentage of pashm. Pure Pashmina means the yarn is entirely Changthangi underfleece, hand-combed rather than shorn, and spun on a charkha rather than a mill frame.',
@@ -235,9 +240,64 @@ export const landingPages: LandingPage[] = [
     banner: banner('pure-pashmina', 'Undyed pure Pashmina cloth showing the hand-spun weave in close detail'),
   },
   {
+    slug: 'semi-pashmina-shawls',
+    h1: 'Semi Pashmina Shawls',
+    metaTitle: 'Semi Pashmina Shawls Online | Buy in India | Pashmore',
+    metaDescription:
+      'Shop semi pashmina shawls online at Pashmore. Lightweight semi pashmina shawls for women and men, made to buy in India and dispatched from Srinagar.',
+    eyebrow: 'Semi Pashmina',
+    intro: [
+      'Semi pashmina is the cloth most wardrobes actually live in. It is lighter than unblended pashm, still cut and finished as a Kashmiri shawl, stole or scarf, and priced for wearing rather than storing.',
+      'Every semi pashmina shawl, stole and scarf we currently offer is here — for women and for men. Open a piece to see its colour, price and the material written on that product.',
+    ],
+    collectionSlug: 'shawls',
+    materialSlug: 'semi-pashmina',
+    productHeading: 'Shop Semi Pashmina',
+    sections: [
+      {
+        heading: 'Semi pashmina and pure pashmina',
+        body: [
+          'Pure pashmina, on a Pashmore product, means the material field says pure pashmina. Semi pashmina is a different cloth: softer in price and usually lighter in the hand, and it should be sold under its own name. If a piece does not say semi pashmina on its page, it is not in this edit.',
+          'Use this page when you want to buy a semi pashmina shawl online in India. Use the pure pashmina collection when you want the unblended fibre, and read that product’s material before you decide.',
+        ],
+      },
+      {
+        heading: 'Shawls, stoles and scarves',
+        body: [
+          'The same fibre is cut three ways. A shawl wraps. A stole hangs. A scarf sits closest to the neck and is the piece most often given. Women’s and men’s edits are both here; the product name says who it was cut for.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is a semi pashmina shawl?',
+        answer:
+          'On Pashmore it is a shawl, stole or scarf whose catalogue material is semi pashmina — not a pure pashmina piece, and not a wool scarf described loosely as pashmina. The material line on the product page is the claim that counts.',
+      },
+      {
+        question: 'Are these semi pashmina shawls for women only?',
+        answer:
+          'No. The edit includes semi pashmina shawls for women and pieces cut for men. Filter by the name on the product if you are buying for one or the other.',
+      },
+      {
+        question: 'Can I buy a semi pashmina shawl online in India?',
+        answer:
+          'Yes. These pieces ship from Srinagar. Delivery times and charges are on the shipping page, and each product shows whether it is in stock.',
+      },
+    ],
+    internalLinks: [
+      { label: 'Pure Pashmina collection', href: '/collections/pure-pashmina' },
+      { label: 'Women’s shawls', href: '/collections/womens-shawls' },
+      { label: 'Men’s shawls', href: '/collections/mens-shawls' },
+      { label: 'Kashmiri scarves', href: '/collections/scarves' },
+      { label: 'What is Pashmina?', href: '/blog/what-is-pashmina' },
+    ],
+    banner: banner('scarves', 'Semi pashmina shawls and scarves from the Pashmore edit'),
+  },
+  {
     slug: 'womens-shawls',
     h1: 'Women’s Shawls',
-    metaTitle: 'Women’s Shawls | Pashmina, Cashmere & Kashmiri Wool | Pashmore',
+    metaTitle: 'Women’s Shawl Buying Guide | Weight & Size | Pashmore',
     metaDescription:
       'A guide to buying women’s shawls — Pashmina, cashmere and Kashmiri handloom wool — with weights, sizes and how to choose your first serious piece.',
     eyebrow: 'Buying Guide',
@@ -298,7 +358,7 @@ export const landingPages: LandingPage[] = [
   {
     slug: 'mens-shawls',
     h1: 'Men’s Shawls',
-    metaTitle: 'Men’s Shawls | Pashmina & Kashmiri Handloom Wool | Pashmore',
+    metaTitle: 'Men’s Shawl Buying Guide | Cut & Drape | Pashmore',
     metaDescription:
       'Men’s shawls cut long and narrow to hang from the shoulder — pure Pashmina for occasion, Kashmiri handloom wool for winter. Sizing, drape and buying guidance.',
     eyebrow: 'Buying Guide',
@@ -356,8 +416,8 @@ export const landingPages: LandingPage[] = [
   },
   {
     slug: 'pashmina-stoles',
-    h1: 'Pashmina Stoles',
-    metaTitle: 'Pashmina Stoles | Lightweight Handwoven Stoles | Pashmore',
+    h1: 'Choosing a Pashmina Stole',
+    metaTitle: 'Pashmina Stole Buying Guide | How to Choose | Pashmore',
     metaDescription:
       'Pashmina and cashmere stoles cut narrow to hang rather than wrap — the most wearable piece we make, and the one our own team travels with.',
     eyebrow: 'Buying Guide',
