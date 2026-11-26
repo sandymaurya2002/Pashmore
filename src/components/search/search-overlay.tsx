@@ -218,6 +218,7 @@ export function SearchOverlay() {
                       <li key={product.slug}>
                         <Link
                           href={`/products/${product.slug}`}
+                          prefetch={false}
                           onClick={closeSearch}
                           className="group block"
                         >

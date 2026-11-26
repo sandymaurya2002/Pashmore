@@ -32,6 +32,7 @@ export function SiteFooter() {
                       the visual rhythm of the list. */}
                   <Link
                     href={link.href}
+                    prefetch={false}
                     className="link-underline inline-block py-1.5 text-sm text-charcoal/85 transition-colors duration-300 hover:text-charcoal"
                   >
                     {link.label}

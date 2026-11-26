@@ -82,6 +82,7 @@ export function MobileMenu() {
                               <li key={`${item.label}-${link.href}-${link.label}`}>
                                 <Link
                                   href={link.href}
+                                  prefetch={false}
                                   onClick={closeMobileMenu}
                                   className={cn(
                                     'text-[0.9375rem] text-charcoal/85 transition-colors hover:text-charcoal',

@@ -6,10 +6,11 @@ import { workerFetch } from '@/server/worker'
  * middleware. The list is held per server instance for a minute so page loads
  * never wait on the Worker; if it is unreachable, no redirects apply.
  *
- * Only fully resolved redirect maps are retained. Pending fetch Promises are
- * never shared across Cloudflare Worker invocations — awaiting another
- * request's in-flight load can throw "promise was created by a request that
- * has since ended" / cross-request I/O errors.
+ * A resolved list is also stored in the colo Cache API. Cloudflare isolates are
+ * short-lived, so the in-memory table misses often and every miss used to call
+ * the API Worker. Pending fetch Promises are still never shared across
+ * invocations — awaiting another request's in-flight load can throw "promise
+ * was created by a request that has since ended" / cross-request I/O errors.
  */
 
 export interface Redirect {
@@ -20,8 +21,55 @@ export interface Redirect {
 const TTL_MS = 60_000
 const RETRY_AFTER_FAILURE_MS = 15_000
 const STATUS_CODES = new Set([301, 302, 307, 308])
+/** Cache-key only. Nothing is fetched from this host. */
+const SHARED_CACHE_URL = 'https://cache.pashmore.internal/content/redirects'
 
 let table: { redirects: Map<string, Redirect>; expiresAt: number } | null = null
+
+interface SharedCache {
+  match(input: string): Promise<Response | undefined>
+  put(input: string, response: Response): Promise<void>
+}
+
+function sharedCache(): SharedCache | null {
+  try {
+    const cache = (globalThis as { caches?: { default?: Partial<SharedCache> } }).caches?.default
+    if (!cache || typeof cache.match !== 'function' || typeof cache.put !== 'function') return null
+    return cache as SharedCache
+  } catch {
+    return null
+  }
+}
+
+async function readShared(): Promise<unknown | undefined> {
+  const cache = sharedCache()
+  if (!cache) return undefined
+  try {
+    const hit = await cache.match(SHARED_CACHE_URL)
+    if (!hit) return undefined
+    return await hit.json()
+  } catch {
+    return undefined
+  }
+}
+
+function rememberShared(data: unknown): void {
+  const cache = sharedCache()
+  if (!cache) return
+  try {
+    const response = new Response(JSON.stringify(data), {
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': `public, max-age=${TTL_MS / 1000}`,
+      },
+    })
+    // Do not await. The in-memory table already serves this isolate, and a cache
+    // write must not delay the page or share a Promise with the next request.
+    void cache.put(SHARED_CACHE_URL, response).catch(() => {})
+  } catch {
+    // A cache write must never fail the page.
+  }
+}
 
 /** Same rule as the Worker: no query or hash, no trailing slash, lower case. */
 export function normalizeRedirectPath(path: string): string {
@@ -48,6 +96,13 @@ export function parseRedirects(data: unknown): Map<string, Redirect> {
 }
 
 async function load(): Promise<Map<string, Redirect>> {
+  const shared = await readShared()
+  if (shared !== undefined) {
+    const redirects = parseRedirects(shared)
+    table = { redirects, expiresAt: Date.now() + TTL_MS }
+    return redirects
+  }
+
   try {
     const { data } = await workerFetch<unknown>('/content/redirects', {
       cache: 'no-store',
@@ -55,6 +110,7 @@ async function load(): Promise<Map<string, Redirect>> {
     })
     const redirects = parseRedirects(data)
     table = { redirects, expiresAt: Date.now() + TTL_MS }
+    rememberShared(data)
     return redirects
   } catch (error) {
     console.error('[redirects] Could not load redirects:', (error as Error)?.message)

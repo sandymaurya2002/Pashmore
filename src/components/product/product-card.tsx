@@ -40,8 +40,11 @@ export function ProductCard({
     <>
       <article className={cn('group relative flex flex-col', className)}>
         <div className="relative overflow-hidden bg-ivory-deep">
+          {/* Product routes render on every request. Prefetching each card in
+              view would re-run that render on the Worker before anyone clicks. */}
           <Link
             href={`/products/${product.slug}`}
+            prefetch={false}
             className="block focus-visible:outline-offset-[-2px]"
             aria-label={product.name}
           >
@@ -100,6 +103,7 @@ export function ProductCard({
           <h3 className="font-serif text-[1.0625rem] leading-snug text-charcoal">
             <Link
               href={`/products/${product.slug}`}
+              prefetch={false}
               className="transition-colors duration-300 hover:text-gold"
             >
               {product.name}

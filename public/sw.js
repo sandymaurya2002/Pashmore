@@ -15,13 +15,15 @@
  *   /_next/static/*       cache first — content-hashed, immutable build assets
  *                         (JS, CSS, fonts).
  *   /images/*, icons      cache first — bundled, immutable brand imagery.
- *   /_next/image          stale-while-revalidate — optimised product images.
+ *   /_next/image          cache first — the URL already includes the source,
+ *                         width and quality, and the Worker caches each variant.
+ *                         Revalidating on every page view re-ran the transform.
  *
  * Responses marked `private` or `no-store`, non-200 and opaque responses are
  * never cached. Bump VERSION to drop every cache on the next deploy.
  */
 
-const VERSION = 'v1'
+const VERSION = 'v2'
 const STATIC_CACHE = `pashmore-static-${VERSION}`
 const IMAGE_CACHE = `pashmore-images-${VERSION}`
 const OFFLINE_URL = '/offline.html'
@@ -33,7 +35,7 @@ const PRECACHE = [
   '/icon-512.png',
 ]
 
-const LIMITS = { [STATIC_CACHE]: 200, [IMAGE_CACHE]: 80 }
+const LIMITS = { [STATIC_CACHE]: 200, [IMAGE_CACHE]: 200 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -85,7 +87,7 @@ self.addEventListener('fetch', (event) => {
     return
   }
   if (url.pathname === '/_next/image') {
-    event.respondWith(staleWhileRevalidate(event, IMAGE_CACHE))
+    event.respondWith(cacheFirst(request, IMAGE_CACHE))
   }
 })
 
@@ -122,20 +124,6 @@ async function cacheFirst(request, cacheName) {
   const response = await fetch(request)
   store(cacheName, request, response.clone())
   return response
-}
-
-async function staleWhileRevalidate(event, cacheName) {
-  const { request } = event
-  const cached = await caches.match(request)
-  const network = fetch(request).then((response) => {
-    store(cacheName, request, response.clone())
-    return response
-  })
-  if (cached) {
-    event.waitUntil(network.catch(() => undefined))
-    return cached
-  }
-  return network
 }
 
 function cacheable(response) {

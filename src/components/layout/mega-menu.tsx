@@ -36,6 +36,7 @@ export function MegaMenuPanel({ item, onNavigate }: MegaMenuProps) {
                 <li key={`${link.href}-${link.label}`}>
                   <Link
                     href={link.href}
+                    prefetch={false}
                     onClick={onNavigate}
                     className={cn(
                       'link-underline inline-flex items-center gap-2 text-[0.9375rem] text-charcoal/95 transition-colors duration-300 hover:text-charcoal',
@@ -57,6 +58,7 @@ export function MegaMenuPanel({ item, onNavigate }: MegaMenuProps) {
           <div className="col-span-6 col-start-7">
             <Link
               href={item.feature.href}
+              prefetch={false}
               onClick={onNavigate}
               className="group grid grid-cols-2 items-stretch gap-8"
             >

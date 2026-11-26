@@ -72,8 +72,9 @@ describe('admin-managed redirects', () => {
     const { findRedirect } = await load()
     const first = findRedirect('/old')
     const second = findRedirect('/old')
-    // Two independent loads may start before either resolves — never one shared Promise.
-    expect(calls.length).toBeGreaterThanOrEqual(1)
+    // The shared-cache lookup yields once before the Worker is called. Two
+    // independent loads may both pass that lookup — never one shared Promise.
+    await vi.waitFor(() => expect(calls.length).toBeGreaterThanOrEqual(1))
     release()
     await expect(Promise.all([first, second])).resolves.toEqual([
       { toPath: '/new', statusCode: 301 },
@@ -90,5 +91,33 @@ describe('admin-managed redirects', () => {
     expect(await findRedirect('/a')).toEqual({ toPath: '/b', statusCode: 301 })
     expect(await findRedirect('/a')).toEqual({ toPath: '/b', statusCode: 301 })
     expect(calls).toHaveLength(1)
+  })
+
+  it('serves a fresh isolate from the shared cache without calling the Worker again', async () => {
+    const store = new Map<string, Response>()
+    vi.stubGlobal('caches', {
+      default: {
+        async match(url: string) {
+          return store.get(url)?.clone()
+        },
+        async put(url: string, response: Response) {
+          store.set(url, response.clone())
+        },
+      },
+    })
+    mockWorker({
+      'GET /content/redirects': success([{ fromPath: '/old', toPath: '/new', statusCode: 301 }]),
+    })
+    const first = await load()
+    expect(await first.findRedirect('/old')).toEqual({ toPath: '/new', statusCode: 301 })
+    await vi.waitFor(() => expect(store.size).toBe(1))
+
+    vi.resetModules()
+    const { calls } = mockWorker({
+      'GET /content/redirects': success([{ fromPath: '/other', toPath: '/nope', statusCode: 301 }]),
+    })
+    const second = await load()
+    expect(await second.findRedirect('/old')).toEqual({ toPath: '/new', statusCode: 301 })
+    expect(calls).toHaveLength(0)
   })
 })
