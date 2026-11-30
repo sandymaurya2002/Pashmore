@@ -41,6 +41,10 @@
   // CF_ACCESS_CLIENT_ID, CF_ACCESS_CLIENT_SECRET
   "vars": {
     "ENABLE_ADMIN": "false"
+  },
+  // Workers Logs: per-request CPU time and URL, so cost spikes can be traced to a route.
+  "observability": {
+    "enabled": true
   }
   // Optional upgrade (requires billing approval): Durable Object queue for
   // production ISR. Replace memoryQueue in open-next.config.ts with doQueue and

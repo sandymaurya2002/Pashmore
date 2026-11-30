@@ -16,7 +16,7 @@
     "test:watch": "vitest",
     "gen:images": "node scripts/generate-images.mjs",
     "preview": "npm run cf:build && opennextjs-cloudflare preview",
-    "cf:build": "opennextjs-cloudflare build && node scripts/cache-optimized-images.mjs",
+    "cf:build": "opennextjs-cloudflare build && node scripts/cache-optimized-images.mjs && node scripts/cache-rendered-pages.mjs",
     "cf:upload": "npm run cf:build && opennextjs-cloudflare upload",
     "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
