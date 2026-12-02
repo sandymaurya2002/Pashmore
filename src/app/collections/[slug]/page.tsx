@@ -24,7 +24,6 @@ import {
   type SearchParams,
 } from '@/lib/query'
 import { buildMetadata, metaDescription, pageTitle } from '@/lib/seo'
-import { collectionKeywords } from '@/lib/keywords'
 import { collectionSeo } from '@/lib/page-seo'
 import { breadcrumbSchema, collectionPageSchema, faqSchema, graph } from '@/lib/jsonld'
 import { pluralise } from '@/lib/utils'
@@ -54,7 +53,6 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
       description: seo?.description ?? metaDescription(collection.description),
       path: `/collections/${collection.slug}`,
       image: collection.bannerImage,
-      keywords: collectionKeywords(collection.slug),
       // Faceted URLs are near-duplicates. The clean collection URL stays indexable.
       noIndexFollow: filtered,
     }),

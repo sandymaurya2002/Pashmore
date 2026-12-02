@@ -18,7 +18,6 @@ import { landingBySlug } from '@/data/landing'
 import { queryProducts } from '@/services/catalog'
 import { failSoft } from '@/server/fail-soft'
 import { buildMetadata, metaDescription } from '@/lib/seo'
-import { landingKeywords } from '@/lib/keywords'
 import { breadcrumbSchema, faqSchema, graph, listingSchema, webPageSchema } from '@/lib/jsonld'
 import type { Breadcrumb, ProductFilters } from '@/types'
 import { withSeoOverride } from '@/server/seo'
@@ -50,7 +49,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: metaDescription(page.metaDescription),
       path: `/${page.slug}`,
       image: page.banner,
-      keywords: landingKeywords(page.slug),
     }),
   )
 }

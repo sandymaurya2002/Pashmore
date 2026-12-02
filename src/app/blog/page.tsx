@@ -16,10 +16,10 @@ import type { Breadcrumb } from '@/types'
 import { withSeoOverride } from '@/server/seo'
 
 const DESCRIPTION =
-  'The Pashmore Journal — guides to Pashmina, Kashmiri craft and Indian textiles, written by the people who make them.'
+  'Guides to pashmina, semi pashmina and Kashmiri shawls: what the fibre is, how to choose a shawl, and how to wear and care for it.'
 
 const BASE_METADATA: Metadata = buildMetadata({
-  title: pageTitle('Journal — Pashmina Guides & Kashmiri Craft'),
+  title: pageTitle('Pashmina Guides and Kashmiri Craft Journal'),
   description: DESCRIPTION,
   path: '/blog',
 })

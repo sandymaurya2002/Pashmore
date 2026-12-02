@@ -5,6 +5,7 @@ import { landingPages } from '@/data/landing'
 import staticMetrics from '@/data/keyword-metrics.json'
 import { getAllCollections, getAllProducts, getAvailability } from '@/services/catalog'
 import { buildKeywordReport, productTypeOf, type CatalogFacts, type MetricsMap, type SitePage } from '@/lib/keyword-intel'
+import { homepageSeo } from '@/lib/page-seo'
 import { slugToPhrase } from '@/lib/keyword-intel/normalize'
 import type { KeywordReport } from '@/types/keywords'
 
@@ -19,7 +20,7 @@ async function getCatalogFacts(): Promise<CatalogFacts> {
   const [products, collections] = await Promise.all([getAllProducts(), getAllCollections()])
 
   const pages: SitePage[] = [
-    { url: '/', type: 'homepage', primaryKeyword: 'pashmore', intent: 'brand' },
+    { url: '/', type: 'homepage', primaryKeyword: homepageSeo.primary, intent: 'commercial' },
     ...landingPages.map<SitePage>((page) => ({
       url: `/${page.slug}`,
       type: 'landing-page',

@@ -109,6 +109,18 @@ export interface Product {
   /** Only present where genuine review data exists. Never fabricated. */
   rating?: ProductRating
   relatedSlugs?: string[]
+  /**
+   * SEO saved on the product in admin. Empty fields fall back to generated
+   * copy. A path override from SEO & Redirects still replaces these.
+   */
+  seo?: {
+    title?: string
+    description?: string
+    keywords?: string[]
+    canonicalPath?: string
+    index?: boolean
+    follow?: boolean
+  }
 }
 
 export interface ProductRating {
@@ -381,6 +393,9 @@ export interface BlogPost {
   faqs?: ProductFaq[]
   relatedProductSlugs?: string[]
   relatedCollectionSlugs?: string[]
+  /** Search title when it should differ from the visible headline. */
+  seoTitle?: string
+  metaDescription?: string
 }
 
 /* ---------------------------------------------------------------- *

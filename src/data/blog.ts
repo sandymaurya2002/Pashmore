@@ -167,6 +167,7 @@ const POSTS: BlogPost[] = [
   {
     slug: 'how-to-identify-quality-pashmina',
     title: 'How to Identify a Quality Pashmina Shawl',
+    seoTitle: 'How to Identify Original Pashmina',
     excerpt:
       'Six checks you can make in thirty seconds, in any shop, without special equipment — and the two tests that are worth ignoring.',
     category: 'pashmina-guide',
@@ -253,6 +254,7 @@ const POSTS: BlogPost[] = [
   {
     slug: 'how-to-care-for-pashmina',
     title: 'How to Care for Your Pashmina',
+    seoTitle: 'How to Wash and Care for Pashmina',
     excerpt:
       'Handwoven Pashmina should outlive you. Storing it flat, airing it instead of washing it, and knowing when to call a specialist is most of the job.',
     category: 'care-guide',
@@ -523,6 +525,7 @@ const POSTS: BlogPost[] = [
   {
     slug: 'styling-a-pashmina-shawl',
     title: 'Six Ways to Wear a Pashmina Shawl',
+    seoTitle: 'How to Style a Pashmina Shawl',
     excerpt:
       'The classic drape, the shoulder fold, the double loop and three more — with notes on which cut suits which.',
     category: 'style-guide',
@@ -577,6 +580,7 @@ const POSTS: BlogPost[] = [
   {
     slug: 'the-kani-weave-explained',
     title: 'The Kani Weave, Explained',
+    seoTitle: 'What Is a Kani Shawl?',
     excerpt:
       'No shuttle, no jacquard, no printing. Dozens of wooden bobbins, a coded script and up to two years on one loom.',
     category: 'kashmiri-craft',

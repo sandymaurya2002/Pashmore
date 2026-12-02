@@ -16,10 +16,10 @@ import { withSeoOverride } from '@/server/seo'
 
 const TITLE = 'All Collections'
 const DESCRIPTION =
-  'Browse every Pashmore collection — pure Pashmina, Kashmiri craft, fine wool, wedding pieces and gifting, for women and men.'
+  'Browse pure Pashmina, semi pashmina, Kashmiri shawls, stoles, scarves and gifts for women and men at Pashmore.'
 
 const BASE_METADATA: Metadata = buildMetadata({
-  title: pageTitle('Collections — Pashmina, Shawls, Stoles & Gifting'),
+  title: pageTitle('Pashmina, Semi Pashmina and Kashmiri Collections'),
   description: DESCRIPTION,
   path: '/collections',
 })

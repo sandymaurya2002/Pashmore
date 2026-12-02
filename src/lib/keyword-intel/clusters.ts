@@ -253,7 +253,7 @@ export const clusterDefs: ClusterDef[] = [
     id: 'kashmiri-shawls',
     name: 'Kashmiri shawls',
     primary: 'kashmiri shawl',
-    match: (k) => has(k, 'kashmir', 'kashmiri', 'kani', 'sozni', 'jamawar', 'tilla', 'paisley'),
+    match: (k) => has(k, 'kashmir', 'kashmiri', 'cashmiri', 'kani', 'sozni', 'jamawar', 'tilla', 'paisley'),
     target: { url: '/kashmiri-shawls', type: 'landing-page' },
   },
   {
@@ -329,6 +329,16 @@ export const clusterDefs: ClusterDef[] = [
     name: 'Pashmina shawls',
     primary: 'pashmina shawl',
     match: (k) => isPashmina(k) || has(k, 'wrap', 'wraps'),
+    target: { url: '/pashmina-shawls', type: 'landing-page' },
+  },
+  {
+    id: 'best-shawl-india',
+    name: 'Best shawl in India',
+    primary: 'best shawl in india',
+    match: (k) =>
+      has(k, 'best') &&
+      has(k, 'shawl', 'shawls') &&
+      !has(k, 'kashmir', 'kashmiri', 'cashmiri', 'pashmina', 'pashm', 'semi'),
     target: { url: '/pashmina-shawls', type: 'landing-page' },
   },
   {

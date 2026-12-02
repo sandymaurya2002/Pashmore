@@ -17,7 +17,7 @@ const DESCRIPTION =
   'Contact Pashmore — customer care, corporate gifting, commissions and workshop visits in Srinagar, Kashmir.'
 
 const BASE_METADATA: Metadata = buildMetadata({
-  title: pageTitle('Contact'),
+  title: pageTitle('Contact Pashmore in Srinagar'),
   description: DESCRIPTION,
   path: '/contact',
 })

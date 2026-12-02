@@ -23,7 +23,6 @@ export async function withSeoOverride(path: string, base: Metadata): Promise<Met
     ...base,
     ...(title ? { title: { absolute: title } } : {}),
     ...(description ? { description } : {}),
-    ...(override.keywords.length ? { keywords: override.keywords } : {}),
     ...(canonical ? { alternates: { ...base.alternates, canonical } } : {}),
     ...(robotsChanged
       ? {

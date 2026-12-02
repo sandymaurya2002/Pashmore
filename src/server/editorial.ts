@@ -3,7 +3,7 @@ import { cache } from 'react'
 import { blogCategoryBySlug, getAllPosts } from '@/data/blog'
 import { mergeJournalPosts } from '@/lib/journal'
 import { resolveMediaUrl } from '@/lib/media'
-import { asArray, asNumber, asOptionalString, asRecord, asString } from '@/lib/normalize/primitives'
+import { asArray, asNumber, asOptionalString, asRecord, asString, asStringArray } from '@/lib/normalize/primitives'
 import type { BlogBlock, BlogCategorySlug, BlogPost, ProductFaq } from '@/types'
 import { failSoft } from '@/server/fail-soft'
 import { workerFetch } from '@/server/worker'
@@ -93,6 +93,14 @@ function normalizePost(input: unknown): BlogPost | null {
     cover: { url, alt: asString(cover.alt).trim() || title, width: 1200, height: 750 },
     blocks,
     ...(faqs.length ? { faqs } : {}),
+    ...(asStringArray(raw.relatedProductSlugs).length
+      ? { relatedProductSlugs: asStringArray(raw.relatedProductSlugs) }
+      : {}),
+    ...(asStringArray(raw.relatedCollectionSlugs).length
+      ? { relatedCollectionSlugs: asStringArray(raw.relatedCollectionSlugs) }
+      : {}),
+    ...(asOptionalString(raw.seoTitle) ? { seoTitle: asOptionalString(raw.seoTitle) } : {}),
+    ...(asOptionalString(raw.metaDescription) ? { metaDescription: asOptionalString(raw.metaDescription) } : {}),
   }
 }
 

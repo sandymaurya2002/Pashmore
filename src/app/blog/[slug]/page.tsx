@@ -21,8 +21,8 @@ import { blogCategoryBySlug } from '@/data/blog'
 import { getJournalPost, getRelatedJournalPosts } from '@/server/editorial'
 import { getAllCollections, getProductsBySlugs } from '@/services/catalog'
 import { failSoft } from '@/server/fail-soft'
-import { buildMetadata, metaDescription, pageTitle } from '@/lib/seo'
-import { blogKeywords } from '@/lib/keywords'
+import { titled } from '@/lib/product-seo'
+import { buildMetadata, metaDescription } from '@/lib/seo'
 import { blogPostingSchema, breadcrumbSchema, faqSchema, graph } from '@/lib/jsonld'
 import { formatDate } from '@/lib/utils'
 import type { Breadcrumb } from '@/types'
@@ -44,15 +44,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return withSeoOverride(
     `/blog/${post.slug}`,
     buildMetadata({
-      title: pageTitle(post.title),
-      description: metaDescription(post.excerpt),
+      title: titled(post.seoTitle ?? post.title),
+      description: metaDescription(post.metaDescription ?? post.excerpt),
       path: `/blog/${post.slug}`,
       image: post.cover,
       type: 'article',
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt ?? post.publishedAt,
       authors: [post.author],
-      keywords: blogKeywords(post),
     }),
   )
 }

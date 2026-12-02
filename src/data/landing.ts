@@ -49,7 +49,7 @@ export const landingPages: LandingPage[] = [
   {
     slug: 'pashmina-shawls',
     h1: 'Pashmina Shawls',
-    metaTitle: 'Pashmina Shawls | Hand-Spun & Handwoven in Kashmir | Pashmore',
+    metaTitle: 'Buy Pashmina Shawl Online | Price Guide | Pashmore',
     metaDescription:
       'Buy authentic Pashmina shawls hand-spun from Changthangi fibre and handwoven in Kashmir. A buying guide, price expectations and the full Pashmore collection.',
     eyebrow: 'Buying Guide',
@@ -107,6 +107,7 @@ export const landingPages: LandingPage[] = [
     ],
     internalLinks: [
       { label: 'Pure Pashmina collection', href: '/collections/pure-pashmina' },
+      { label: 'Semi Pashmina shawls', href: '/semi-pashmina-shawls' },
       { label: 'Women’s Pashmina', href: '/collections/womens-pashmina' },
       { label: 'Men’s shawls', href: '/mens-shawls' },
       { label: 'What is Pashmina?', href: '/blog/what-is-pashmina' },
@@ -117,7 +118,7 @@ export const landingPages: LandingPage[] = [
   {
     slug: 'kashmiri-shawls',
     h1: 'Kashmiri Shawls',
-    metaTitle: 'Kashmiri Shawls | Sozni, Kani & Jamawar Handwork | Pashmore',
+    metaTitle: 'Kashmiri Shawls Online | Kani, Sozni & Jamawar | Pashmore',
     metaDescription:
       'Authentic Kashmiri shawls in sozni embroidery, kani weave, jamawar and tilla work — made in Srinagar by artisan families, with a craft certificate on every piece.',
     eyebrow: 'Craft Guide',

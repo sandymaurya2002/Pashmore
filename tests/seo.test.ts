@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { collectionKeywords, productKeywords } from '@/lib/keywords'
 import { collectionSeoMap } from '@/lib/page-seo'
 import { isPurePashmina } from '@/lib/product-claims'
-import { isWeakAlt, productMetaDescription, productPageTitle } from '@/lib/product-seo'
+import { isWeakAlt, productMetaDescription, productPageTitle, productSearchTitle } from '@/lib/product-seo'
 import { normalizeProduct } from '@/lib/normalize/catalog'
 import type { Product } from '@/types'
 import { WORKER_ORIGIN, workerProduct } from './helpers'
@@ -100,6 +100,16 @@ describe('product claims', () => {
 
   it('strips a repeated store name from the title', () => {
     expect(productPageTitle('Emerald Scarf for Men | PASHMORE')).toBe('Emerald Scarf for Men | Pashmore')
+  })
+
+  it('prefers an admin SEO title and otherwise builds one', () => {
+    expect(productSearchTitle(product())).toBe('Sample Shawl | Pashmore')
+    expect(
+      productSearchTitle(product({ seo: { title: 'Navy Semi Pashmina Shawl' } })),
+    ).toBe('Navy Semi Pashmina Shawl | Pashmore')
+    expect(productSearchTitle(product({ seo: { title: 'Navy Shawl | Pashmore' } }))).toBe(
+      'Navy Shawl | Pashmore',
+    )
   })
 
   it('builds a description from the product’s own fields', () => {

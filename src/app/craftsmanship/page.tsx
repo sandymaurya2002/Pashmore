@@ -27,7 +27,7 @@ const DESCRIPTION =
   'How a Pashmore piece is made: hand-combing pashm in Ladakh, charkha spinning, handloom weaving, sozni and kani work, natural dyeing and certification.'
 
 const BASE_METADATA: Metadata = buildMetadata({
-  title: pageTitle('Craftsmanship'),
+  title: pageTitle('How Kashmiri Pashmina Shawls Are Made'),
   description: DESCRIPTION,
   path: '/craftsmanship',
   image: {

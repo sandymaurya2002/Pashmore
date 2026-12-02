@@ -1,5 +1,5 @@
 import { BANNER_PLACEHOLDER, placeholderImage, resolveMediaUrl } from '@/lib/media'
-import { descriptiveProductAlt, isWeakAlt } from '@/lib/product-seo'
+import { canonicalPath, descriptiveProductAlt, isWeakAlt } from '@/lib/product-seo'
 import { brandText } from '@/lib/seo'
 import { DEFAULT_CURRENCY, isCurrency } from '@/lib/region'
 import {
@@ -191,7 +191,36 @@ export function normalizeProduct(input: unknown): Product | null {
       ? { rating: { average: ratingAverage, count: ratingCount } }
       : {}),
     relatedSlugs: asStringArray(raw.relatedSlugs),
+    ...normalizeProductSeo(raw),
   })
+}
+
+function normalizeProductSeo(raw: Raw): { seo: NonNullable<Product['seo']> } | Record<string, never> {
+  const nested = asRecord(raw.seo)
+  const title = asOptionalString(nested.title) ?? asOptionalString(raw.metaTitle) ?? asOptionalString(raw.seoTitle)
+  const description =
+    asOptionalString(nested.description) ??
+    asOptionalString(raw.metaDescription) ??
+    asOptionalString(raw.seoDescription)
+  const keywords = asStringArray(nested.keywords)
+  const path = canonicalPath(asOptionalString(nested.canonicalUrl) ?? asOptionalString(raw.canonicalUrl))
+  const indexSource = nested.robotsIndex ?? nested.index
+  const followSource = nested.robotsFollow ?? nested.follow
+  const index = indexSource === undefined ? undefined : asBoolean(indexSource)
+  const follow = followSource === undefined ? undefined : asBoolean(followSource)
+  if (!title && !description && keywords.length === 0 && !path && index === undefined && follow === undefined) {
+    return {}
+  }
+  return {
+    seo: {
+      ...(title ? { title } : {}),
+      ...(description ? { description } : {}),
+      ...(keywords.length ? { keywords } : {}),
+      ...(path ? { canonicalPath: path } : {}),
+      ...(index !== undefined ? { index } : {}),
+      ...(follow !== undefined ? { follow } : {}),
+    },
+  }
 }
 
 function withDescriptiveAlts(product: Product): Product {

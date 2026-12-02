@@ -17,7 +17,6 @@ import { MobileBottomNav } from '@/components/layout/mobile-bottom-nav'
 import { JsonLd } from '@/components/seo/json-ld'
 import { graph, organisationSchema, websiteSchema } from '@/lib/jsonld'
 import { site, siteUrl } from '@/lib/site'
-import { siteKeywords } from '@/lib/keywords'
 import { PWA_BOOTSTRAP_SCRIPT } from '@/lib/pwa-bootstrap'
 import { PwaManager } from '@/components/pwa/pwa-manager'
 
@@ -37,11 +36,10 @@ const sans = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Pashmina Shawls Online | Kashmiri Shawls | Pashmore',
+    default: 'Pashmina & Semi Pashmina Shawls Online | PASHMORE',
     template: '%s | Pashmore',
   },
   description: site.description,
-  keywords: siteKeywords,
   applicationName: site.name,
   // iOS home-screen app: full-screen launch, "Pashmore" under the icon.
   appleWebApp: {

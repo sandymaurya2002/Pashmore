@@ -1,6 +1,7 @@
 import type { Product } from '@/types'
 import { craftManner } from '@/lib/product-claims'
-import { metaDescription, pageTitle } from '@/lib/seo'
+import { brandText, metaDescription, pageTitle } from '@/lib/seo'
+import { siteUrl } from '@/lib/site'
 
 /** Product names sometimes already end with the store name. */
 export function stripStoreBrand(name: string): string {
@@ -9,6 +10,41 @@ export function stripStoreBrand(name: string): string {
 
 export function productPageTitle(name: string): string {
   return pageTitle(stripStoreBrand(name))
+}
+
+/** Keeps an admin title that already names the store from gaining a second brand. */
+export function titled(value: string): string {
+  const clean = brandText(value).replace(/\s+/g, ' ').trim()
+  return /\bpashmore\b/i.test(clean) ? clean : pageTitle(clean)
+}
+
+/**
+ * A canonical must stay on this site. Absolute URLs on another host are ignored
+ * so an admin typo cannot point Google at someone else's page.
+ */
+export function canonicalPath(value: string | undefined): string | undefined {
+  const raw = value?.trim()
+  if (!raw) return undefined
+  if (raw.startsWith('/') && !raw.startsWith('//')) return raw.split('#')[0]
+  try {
+    const url = new URL(raw)
+    const host = new URL(siteUrl).host
+    const sameHost = url.host === host || url.host === `www.${host}` || host === `www.${url.host}`
+    if (!sameHost) return undefined
+    return `${url.pathname}${url.search}`
+  } catch {
+    return undefined
+  }
+}
+
+export function productSearchTitle(product: Product): string {
+  const stored = product.seo?.title?.trim()
+  return stored ? titled(stored) : productPageTitle(product.name)
+}
+
+export function productSearchDescription(product: Product): string {
+  const stored = product.seo?.description?.trim()
+  return stored ? metaDescription(brandText(stored)) : productMetaDescription(product)
 }
 
 /**

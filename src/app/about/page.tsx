@@ -18,7 +18,7 @@ const DESCRIPTION =
   'Pashmore has woven Pashmina and Kashmiri textiles in Srinagar since 1978. Our story, our workshop and the families who make every piece.'
 
 const BASE_METADATA: Metadata = buildMetadata({
-  title: pageTitle('Our Story'),
+  title: pageTitle('Our Story — Kashmiri Pashmina Since 1978'),
   description: DESCRIPTION,
   path: '/about',
   image: {

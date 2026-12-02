@@ -19,10 +19,10 @@ import type { Breadcrumb } from '@/types'
 import { withSeoOverride } from '@/server/seo'
 
 const DESCRIPTION =
-  'Answers to the questions we are asked most — authenticity, delivery, returns, care and gifting.'
+  'Answers on pashmina and semi pashmina, shawl prices, authenticity, delivery and care at Pashmore.'
 
 const BASE_METADATA: Metadata = buildMetadata({
-  title: pageTitle('Frequently Asked Questions'),
+  title: pageTitle('Pashmina Shawl Questions'),
   description: DESCRIPTION,
   path: '/faqs',
 })

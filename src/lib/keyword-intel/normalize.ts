@@ -41,6 +41,17 @@ const TOKEN_MAP: Record<string, string> = {
   bengaluru: 'bangalore',
   gurugram: 'gurgaon',
   kashmir: 'kashmiri',
+  cashmiri: 'kashmiri',
+  delhi: 'new delhi',
+  mumbai: 'bombay',
+  pune: 'bombay',
+  chennai: 'madras',
+  hyderabad: 'hyderabad',
+  ahmedabad: 'ahmedabad',
+  jaipur: 'jaipur',
+  kolkata: 'kolkata',
+  bhopal: 'bhopal',
+  lucknow: 'lucknow',
 }
 
 const STOPWORDS = new Set(['for', 'a', 'an', 'the', 'in', 'of', 'and', 'to'])

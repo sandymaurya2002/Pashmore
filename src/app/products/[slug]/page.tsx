@@ -23,9 +23,8 @@ import { failSoft } from '@/server/fail-soft'
 import { getSiteContent } from '@/server/content'
 import { buildMetadata } from '@/lib/seo'
 import { formatPrice } from '@/lib/utils'
-import { productKeywords } from '@/lib/keywords'
 import { isPashminaFamily, isPurePashmina } from '@/lib/product-claims'
-import { materialAndCraftCopy, productMetaDescription, productPageTitle } from '@/lib/product-seo'
+import { materialAndCraftCopy, productSearchDescription, productSearchTitle } from '@/lib/product-seo'
 import { breadcrumbSchema, faqSchema, graph, productSchema } from '@/lib/jsonld'
 import type { Breadcrumb } from '@/types'
 import { withSeoOverride } from '@/server/seo'
@@ -43,14 +42,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const product = await failSoft(getProductBySlug(slug), null, 'product:metadata')
   if (!product) return {}
 
+  const index = product.seo?.index !== false
+  const follow = product.seo?.follow !== false
+
   return withSeoOverride(
     `/products/${product.slug}`,
     buildMetadata({
-      title: productPageTitle(product.name),
-      description: productMetaDescription(product),
-      path: `/products/${product.slug}`,
+      title: productSearchTitle(product),
+      description: productSearchDescription(product),
+      path: product.seo?.canonicalPath ?? `/products/${product.slug}`,
       image: product.images[0],
-      keywords: productKeywords(product),
+      noIndex: !index && !follow,
+      noIndexFollow: !index && follow,
     }),
   )
 }

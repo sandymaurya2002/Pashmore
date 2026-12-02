@@ -11,7 +11,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { blogCategories, blogCategoryBySlug } from '@/data/blog'
 import { getJournalByCategory } from '@/server/editorial'
 import { buildMetadata, metaDescription, pageTitle } from '@/lib/seo'
-import { blogCategoryKeywords } from '@/lib/keywords'
+import { withSeoOverride } from '@/server/seo'
 import { breadcrumbSchema, graph, webPageSchema } from '@/lib/jsonld'
 import type { Breadcrumb } from '@/types'
 
@@ -26,12 +26,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const category = blogCategoryBySlug.get(slug)
   if (!category) return {}
 
-  return buildMetadata({
-    title: pageTitle(`${category.name} — Journal`),
-    description: metaDescription(category.description),
-    path: `/blog/category/${category.slug}`,
-    keywords: blogCategoryKeywords(category.slug),
-  })
+  return withSeoOverride(
+    `/blog/category/${category.slug}`,
+    buildMetadata({
+      title: pageTitle(`${category.name} — Journal`),
+      description: metaDescription(category.description),
+      path: `/blog/category/${category.slug}`,
+    }),
+  )
 }
 
 export default async function BlogCategoryPage({ params }: PageProps) {

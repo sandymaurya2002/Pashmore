@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { site, siteUrl } from '@/lib/site'
-import { siteKeywords } from '@/lib/keywords'
 import type { ProductImage } from '@/types'
 
 interface BuildMetadataInput {
@@ -17,7 +16,6 @@ interface BuildMetadataInput {
   publishedTime?: string
   modifiedTime?: string
   authors?: string[]
-  keywords?: string[]
 }
 
 export function absoluteUrl(path: string): string {
@@ -41,7 +39,6 @@ export function buildMetadata({
   publishedTime,
   modifiedTime,
   authors,
-  keywords,
 }: BuildMetadataInput): Metadata {
   const url = absoluteUrl(path)
   const ogImage = image ?? site.defaultOgImage
@@ -51,7 +48,6 @@ export function buildMetadata({
     // root layout's `%s | Pashmore` template must not append the brand twice.
     title: { absolute: title },
     description,
-    keywords: keywords ?? siteKeywords,
     alternates: { canonical: url },
     robots: noIndex
       ? { index: false, follow: false, nocache: true }

@@ -48,7 +48,10 @@ export const keywordSeeds: Record<KeywordCategory, string[]> = {
   ],
 
   material: [
-    'pure pashmina', 'semi pashmina', '100% pashmina', 'authentic pashmina', 'genuine pashmina', 'real pashmina',
+    'pure pashmina', 'semi pashmina', 'semi pashmina shawl', 'semi pashmina shawls online',
+    'semi pashmina shawl price in india', 'buy semi pashmina shawl online', 'semi pashmina stole',
+    'semi pashmina scarf', 'semi pashmina shawl for women', 'semi pashmina shawl for men',
+    '100% pashmina', 'authentic pashmina', 'genuine pashmina', 'real pashmina',
     'original pashmina', 'pashmina wool', 'cashmere', 'pashmina cashmere', 'pashmina and cashmere',
     'cashmere pashmina', 'cashmere shawl', 'cashmere scarf', 'cashmere wrap',
     'pure cashmere shawl', 'pure cashmere scarf', 'wool pashmina', 'fine wool shawl',
@@ -57,7 +60,8 @@ export const keywordSeeds: Record<KeywordCategory, string[]> = {
   ],
 
   kashmiri: [
-    'Kashmiri pashmina', 'Kashmiri pashmina shawl', 'kani shawl', 'Kashmiri shawl', 'Kashmir shawl',
+    'Kashmiri pashmina', 'Kashmiri pashmina shawl', 'kani shawl', 'Kashmiri shawl', 'Kashmiri shawls',
+    'Kashmiri shawls online', 'Cashmiri shawl', 'Cashmiri shawls', 'Kashmir shawl',
     'Kashmir pashmina', 'Kashmiri wool shawl', 'Kashmiri embroidered shawl',
     'Kashmiri handmade shawl', 'Kashmiri handwoven shawl', 'Kashmiri traditional shawl',
     'Kashmiri winter shawl', 'Kashmiri scarf', 'Kashmiri stole', 'Kashmiri pashmina online',
@@ -192,7 +196,9 @@ export const keywordSeeds: Record<KeywordCategory, string[]> = {
     'best pashmina', 'best pashmina shawl', 'best quality pashmina', 'premium pashmina',
     'luxury pashmina', 'softest pashmina', 'finest pashmina', 'high quality pashmina',
     'premium pashmina shawl', 'luxury pashmina shawl', 'best Kashmiri shawl',
-    'best cashmere shawl',
+    'best cashmere shawl', 'best shawl in India', 'best pashmina shawl in India',
+    'best Kashmiri shawl in India', 'pashmina in Kashmiri shawl', 'pashmina Kashmiri shawl',
+    'pashmina shawl in India', 'pashmina in Kashmir', 'best semi pashmina shawl',
   ],
 
   // Long-tail and modifier keywords are generated from templates, not seeded.

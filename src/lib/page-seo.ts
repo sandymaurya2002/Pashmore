@@ -21,12 +21,15 @@ export interface CollectionSeo {
 export const homepageSeo = {
   primary: 'pashmina shawls online',
   secondary: [
+    'semi pashmina shawl',
     'kashmiri shawls online',
-    'luxury shawls india',
+    'pure pashmina shawl',
     'buy pashmina shawl online',
-    'handcrafted kashmiri shawls',
   ],
-  h1: 'Pashmina Shawls Online, Handcrafted in Kashmir',
+  title: 'Pashmina & Semi Pashmina Shawls Online | PASHMORE',
+  description:
+    'Shop pure Pashmina, Semi Pashmina, Kashmiri shawls, premium scarves and stoles at PASHMORE. Discover timeless elegance and luxury online in India.',
+  h1: 'Luxury Pashmina & Semi Pashmina Shawls',
 } as const
 
 export const collectionSeoMap = {
@@ -49,15 +52,15 @@ export const collectionSeoMap = {
     ],
   },
   'womens-shawls': {
-    primary: 'kashmiri shawls for women',
+    primary: 'pashmina shawl for women',
     secondary: [
+      'kashmiri shawls for women',
       'embroidered shawls for women',
       "luxury women's shawls",
-      "women's wool shawls",
     ],
-    title: "Kashmiri Shawls for Women | Luxury Wool Shawls | Pashmore",
+    title: 'Pashmina Shawls for Women | Kashmiri Shawls | Pashmore',
     description:
-      'Kashmiri shawls for women, from embroidered occasion pieces to luxury wool shawls. Shop the women’s edit online and have it sent across India.',
+      'Shop pashmina shawls for women and Kashmiri shawls, from embroidered occasion pieces to semi pashmina and wool. Sent across India from Srinagar.',
     relatedSlugs: ['stoles', 'scarves', 'gifting'],
     reading: [
       { label: 'Women’s shawl buying guide', href: '/womens-shawls' },
@@ -66,11 +69,11 @@ export const collectionSeoMap = {
     ],
   },
   'mens-shawls': {
-    primary: "men's kashmiri shawls",
-    secondary: ['wool shawls for men', "men's embroidered shawls", 'luxury shawls for men'],
-    title: "Men's Kashmiri Shawls | Wool Shawls for Men | Pashmore",
+    primary: 'pashmina shawl for men',
+    secondary: ["men's kashmiri shawls", 'wool shawls for men', "men's embroidered shawls"],
+    title: 'Pashmina Shawls for Men | Kashmiri Wool Shawls | Pashmore',
     description:
-      'Men’s Kashmiri shawls cut to hang from the shoulder, in wool and pashmina. Luxury shawls for men, including embroidered pieces, shipped across India.',
+      'Shop pashmina shawls for men and Kashmiri wool shawls cut for the shoulder. Plain and embroidered pieces, dispatched across India from Srinagar.',
     relatedSlugs: ['mens-scarves', 'stoles'],
     reading: [
       { label: 'Men’s shawl buying guide', href: '/mens-shawls' },

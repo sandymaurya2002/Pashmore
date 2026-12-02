@@ -23,15 +23,13 @@ import { failSoft } from '@/server/fail-soft'
 import { buildMetadata } from '@/lib/seo'
 import { withSeoOverride } from '@/server/seo'
 import { graph, webPageSchema } from '@/lib/jsonld'
-import { site } from '@/lib/site'
-import { siteKeywords } from '@/lib/keywords'
+import { homepageSeo } from '@/lib/page-seo'
 import type { Product } from '@/types'
 
 const BASE_METADATA: Metadata = buildMetadata({
-  title: 'Pashmina Shawls Online | Kashmiri Shawls | Pashmore',
-  description: site.description,
+  title: homepageSeo.title,
+  description: homepageSeo.description,
   path: '/',
-  keywords: siteKeywords,
 })
 
 export function generateMetadata(): Promise<Metadata> {
@@ -187,8 +185,8 @@ export default async function HomePage() {
         data={graph([
           webPageSchema({
             path: '/',
-            name: 'Pashmina Shawls Online | Kashmiri Shawls | Pashmore',
-            description: site.description,
+            name: homepageSeo.title,
+            description: homepageSeo.description,
           }),
         ])}
       />

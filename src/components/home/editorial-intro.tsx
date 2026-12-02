@@ -72,6 +72,8 @@ export function EditorialIntro({ section }: { section?: HomeSection }) {
               {[
                 ['Pure Pashmina', '/collections/pure-pashmina'],
                 ['Semi Pashmina', '/semi-pashmina-shawls'],
+                ['Kashmiri Shawls', '/kashmiri-shawls'],
+                ['Pashmina Shawls', '/pashmina-shawls'],
                 ['Women’s Shawls', '/collections/womens-shawls'],
                 ['Men’s Shawls', '/collections/mens-shawls'],
                 ['Scarves', '/collections/scarves'],
